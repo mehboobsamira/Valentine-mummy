@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Be My Valentine 💘</title>
+
+
+
+  <style>
+
+    * {
+
+      box-sizing: border-box;
+
+      font-family: "Segoe UI", sans-serif;
+
+    }
+
+
+
+    body {
+
+      margin: 0;
+
+      height: 100vh;
+
+      background: linear-gradient(135deg, #ffd1dc, #ff9aa2);
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      overflow: hidden;
+
+    }
+
+
+
+    .card {
+
+      background: rgba(255,255,255,0.9);
+
+      padding: 30px 25px;
+
+      border-radius: 20px;
+
+      text-align: center;
+
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+
+      max-width: 320px;
+
+      width: 90%;
+
+    }
+
+
+
+    h1 {
+
+      margin-bottom: 25px;
+
+      color: #e91e63;
+
+      font-size: 1.6rem;
+
+    }
+
+
+
+    .buttons {
+
+      display: flex;
+
+      gap: 15px;
+
+      justify-content: center;
+
+    }
+
+
+
+    button {
+
+      padding: 12px 22px;
+
+      font-size: 1rem;
+
+      border: none;
+
+      border-radius: 999px;
+
+      cursor: pointer;
+
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+
+    }
+
+
+
+    button:active {
+
+      transform: scale(0.95);
+
+    }
+
+
+
+    #yesBtn {
+
+      background: #ff4d6d;
+
+      color: white;
+
+    }
+
+
+
+    #yesBtn:hover {
+
+      background: #ff335c;
+
+    }
+
+
+
+    #noBtn {
+
+      background: #bdbdbd;
+
+      color: #333;
+
+      position: fixed; /* VERY IMPORTANT */
+
+      z-index: 1000;
+
+    }
+
+
+
+    /* Success page */
+
+    .success {
+
+      display: none;
+
+      flex-direction: column;
+
+      align-items: center;
+
+      justify-content: center;
+
+      height: 100vh;
+
+      width: 100vw;
+
+      background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+
+      text-align: center;
+
+      padding: 20px;
+
+    }
+
+
+
+    .success h2 {
+
+      font-size: 2rem;
+
+      color: #e91e63;
+
+    }
+
+
+
+    .success p {
+
+      margin-top: 10px;
+
+      font-size: 1.1rem;
+
+      color: #880e4f;
+
+    }
+
+
+
+    .heart {
+
+      position: absolute;
+
+      color: #ff1744;
+
+      font-size: 20px;
+
+      animation: floatUp 3s linear infinite;
+
+      opacity: 0.8;
+
+    }
+
+
+
+    @keyframes floatUp {
+
+      0% {
+
+        transform: translateY(0) scale(1);
+
+        opacity: 1;
+
+      }
+
+      100% {
+
+        transform: translateY(-100vh) scale(1.5);
+
+        opacity: 0;
+
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+
+
+  <div class="card" id="mainCard">
+
+    <h1 id="title">Mommy💋 will you be my Valentine? ❤️</h1>
+
+
+
+    <div class="buttons">
+
+      <button id="yesBtn">Yes 💖</button>
+
+      <button id="noBtn">No 💔</button>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="success" id="successPage">
+
+    <h2>Yay! You just made me the happiest person 💕</h2>
+
+    <p>Happy Valentine’s Day ❤️</p>
+
+  </div>
+
+
+
+  <script>
+
+    const noBtn = document.getElementById("noBtn");
+
+    const yesBtn = document.getElementById("yesBtn");
+
+    const mainCard = document.getElementById("mainCard");
+
+    const successPage = document.getElementById("successPage");
+
+
+
+    function moveNoButton() {
+
+      const btnWidth = noBtn.offsetWidth;
+
+      const btnHeight = noBtn.offsetHeight;
+
+
+
+      const maxX = window.innerWidth - btnWidth;
+
+      const maxY = window.innerHeight - btnHeight;
+
+
+
+      const x = Math.random() * maxX;
+
+      const y = Math.random() * maxY;
+
+
+
+      noBtn.style.left = `${x}px`;
+
+      noBtn.style.top = `${y}px`;
+
+    }
+
+
+
+    // Initial random position
+
+    moveNoButton();
+
+
+
+    // Desktop hover
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+
+
+
+    // Mobile tap
+
+    noBtn.addEventListener("touchstart", (e) => {
+
+      e.preventDefault();
+
+      moveNoButton();
+
+    });
+
+
+
+    // Click safety
+
+    noBtn.addEventListener("click", (e) => {
+
+      e.preventDefault();
+
+      moveNoButton();
+
+    });
+
+
+
+    // YES BUTTON
+
+    yesBtn.addEventListener("click", () => {
+
+      mainCard.style.display = "none";
+
+      successPage.style.display = "flex";
+
+      startHearts();
+
+    });
+
+
+
+    function startHearts() {
+
+      setInterval(() => {
+
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+
+        heart.innerHTML = "❤️";
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        heart.style.bottom = "-20px";
+
+        heart.style.fontSize = (16 + Math.random() * 20) + "px";
+
+        document.body.appendChild(heart);
+
+
+
+        setTimeout(() => heart.remove(), 3000);
+
+      }, 300);
+
+    }
+
+  </script>
+
+
+
+</body>
+
+</html>
